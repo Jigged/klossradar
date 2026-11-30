@@ -3,24 +3,28 @@
   "image": null,
   "name": "Lion Knights' Castle",
   "pieces": 4514,
+  "theme": "Icons",
   "year": 2022
  },
  "10316": {
   "image": null,
   "name": "The Lord of the Rings: Rivendell",
   "pieces": 6167,
+  "theme": "Icons",
   "year": 2023
  },
  "21333": {
   "image": null,
   "name": "Vincent van Gogh - The Starry Night",
   "pieces": 2316,
+  "theme": "Ideas",
   "year": 2022
  },
  "31120": {
   "image": null,
   "name": "Medieval Castle",
   "pieces": 1426,
+  "theme": "Creator",
   "year": 2021
  }
 }

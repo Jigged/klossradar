@@ -45,6 +45,7 @@ def build(config_path):
             "name": info.get("name") or best["title"],
             "pieces": pieces,
             "year": info.get("year"),
+            "theme": info.get("theme"),
             "image": best["image"] or info.get("image"),
             "rrp": rrp,
             "best_price": best["price"],
