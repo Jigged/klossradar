@@ -1,0 +1,13 @@
+{
+ "output_dir": "sample/out",
+ "cache_file": "sample/sets_cache.json",
+ "history_file": "sample/out/history.csv",
+ "feeds": [
+  {"shop": "LEGO.com", "file": "sample/lego.csv", "format": "csv", "is_rrp_source": true,
+   "fields": {"title": "title", "price": "price", "url": "link", "image": "image_link", "brand": "brand", "in_stock": "availability"}},
+  {"shop": "NetOnNet", "file": "sample/netonnet.xml", "format": "xml", "item_tag": "product",
+   "fields": {"title": "name", "price": "price", "regular_price": "regularPrice", "url": "productUrl", "brand": "brand", "in_stock": "inStock"}},
+  {"shop": "Proshop", "file": "sample/proshop.csv", "format": "csv",
+   "fields": {"title": "Produktnamn", "price": "Pris", "url": "Länk", "brand": "Varumärke", "in_stock": "Lager"}}
+ ]
+}

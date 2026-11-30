@@ -1,0 +1,14 @@
+{
+ "output_dir": "site/data",
+ "cache_file": "data/sets_cache.json",
+ "history_file": "data/history.csv",
+ "rebrickable_key_env": "REBRICKABLE_KEY",
+ "feeds": [
+  {"shop": "LEGO.com", "url_env": "FEED_LEGO", "format": "csv", "is_rrp_source": true,
+   "fields": {"title": "title", "price": "price", "url": "link", "image": "image_link", "brand": "brand", "in_stock": "availability"}},
+  {"shop": "NetOnNet", "url_env": "FEED_NETONNET", "format": "xml", "item_tag": "product",
+   "fields": {"title": "name", "price": "price", "regular_price": "regularPrice", "url": "productUrl", "image": "imageUrl", "brand": "brand", "in_stock": "inStock"}},
+  {"shop": "Proshop", "url_env": "FEED_PROSHOP", "format": "csv",
+   "fields": {"title": "product_name", "price": "search_price", "url": "aw_deep_link", "image": "merchant_image_url", "brand": "brand_name", "in_stock": "in_stock"}}
+ ]
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product><name>LEGO Icons 10316 Rivendell, 6167 bitar</name><price>3999</price><regularPrice>5499</regularPrice><productUrl>https://example.com/non/10316</productUrl><brand>LEGO</brand><inStock>1</inStock></product>
+  <product><name>LEGO Creator 31120 Medeltida slott</name><price>899</price><productUrl>https://example.com/non/31120</productUrl><brand>LEGO</brand><inStock>1</inStock></product>
+  <product><name>Samsung 55" TV</name><price>5990</price><productUrl>https://example.com/non/tv</productUrl><brand>Samsung</brand><inStock>1</inStock></product>
+</products>
