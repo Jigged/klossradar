@@ -1,0 +1,36 @@
+name: Uppdatera fynd varje natt
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 02:17 UTC, alltså 03:17 svensk vintertid
+  workflow_dispatch:       # Gör att du kan köra den manuellt under fliken Actions
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hämta flöden och räkna fynd
+        env:
+          REBRICKABLE_KEY: ${{ secrets.REBRICKABLE_KEY }}
+          FEED_LEGO: ${{ secrets.FEED_LEGO }}
+          FEED_NETONNET: ${{ secrets.FEED_NETONNET }}
+          FEED_PROSHOP: ${{ secrets.FEED_PROSHOP }}
+        run: python build.py
+      - name: Posta nya fynd i Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python post_discord.py
+      - name: Spara resultatet
+        run: |
+          git config user.name "klossradar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data data
+          git diff --cached --quiet || git commit -m "Nattlig uppdatering av fynd"
+          git push
