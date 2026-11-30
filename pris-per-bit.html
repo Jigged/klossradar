@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Årets LEGO-set rankade efter pris per bit. Se vilka set som ger mest bygge för pengarna, från Sagrada Família till Botanicals.">
+<link rel="canonical" href="https://klossradar.se/pris-per-bit.html">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Klossradar">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Mest prisvärda LEGO-seten 2026 – Klossradar">
+<meta property="og:description" content="Årets LEGO-set rankade efter pris per bit. Se vilka set som ger mest bygge för pengarna, från Sagrada Família till Botanicals.">
+<meta property="og:url" content="https://klossradar.se/pris-per-bit.html">
+<meta property="og:image" content="https://klossradar.se/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c4281c">
+<title>Mest prisvärda LEGO-seten 2026 – Klossradar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby site for adult collectors, confident and playful but tidy
+   IDEA a sand-coloured baseplate used as a radar: bricks pop up as blips when a deal is found
+   PICTURE a round studded baseplate with a slow sweep in the hero; the live price-per-brick result drawn large in the calculator
+   COLOUR brick red band, sand baseplate, warm ink, bright yellow for discount tags, burnt orange for pris per bit
+   TYPE Rubik 800 display + Inter text
+   LAYOUT laptop: title and top deal left, baseplate right in the red band; phone: title, plate, top deal, list */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#1a1513);--ink:light-dark(#221a16,#f5efe8);--soft:light-dark(#6b5f57,#b5a89e);--line:light-dark(#ece3d6,#3a302b);--card:light-dark(#ffffff,#241d1a);--hero:light-dark(#c4281c,#6e1711);--heroink:#fff8ef;--yel:#ffcd1c;--yelink:#221a16;--red:light-dark(#c4281c,#ff6b5c);--blue:light-dark(#b4500f,#ffa461);--sand:light-dark(#e6cf9f,#c9b07c);--sand2:light-dark(#cdb27b,#a98f5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.price{font-family:Rubik,Inter,sans-serif;letter-spacing:-.02em}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px max(5vw,16px);background:var(--hero);color:var(--heroink)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:inherit;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{color:inherit;text-decoration:none;font-weight:600;padding:8px 0}
+nav .links a:hover{text-decoration:underline}
+.hero{background:var(--hero);color:var(--heroink);padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:17px;max-width:34em;margin:0 0 22px}
+.top{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.top .tag{grid-row:span 3;align-self:center;background:var(--yel);color:var(--yelink);font:800 24px/1 Rubik,sans-serif;padding:16px 12px;border-radius:10px;white-space:nowrap}
+.top h3{margin:0;font-size:19px}
+.top p{margin:0;color:var(--soft);font-size:14px}
+.top .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.price{font-weight:700;font-size:20px;white-space:nowrap}
+.was{color:var(--soft);text-decoration:line-through;font-size:14px;white-space:nowrap}
+.fig{position:relative;min-height:380px;aspect-ratio:1/1;max-height:520px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Inter,sans-serif}
+.sweep{transform-origin:center;transform-box:view-box;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.hero .note{color:inherit;opacity:.8}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px;max-width:46em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select,input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tools label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.deal{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.deal .brick{height:74px;border-radius:10px;display:grid;place-items:center;position:relative}
+.deal .off{position:absolute;top:8px;right:8px;background:var(--yel);color:var(--yelink);font:800 15px Rubik,sans-serif;padding:4px 8px;border-radius:6px}
+.deal h3{margin:0;font-size:18px;line-height:1.2}
+.meta{font-size:14px;color:var(--soft);margin:0}
+.ppb{font-size:14px;color:var(--blue);font-weight:600;white-space:nowrap}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.go:hover{opacity:.88}
+.empty{padding:28px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:14px}
+.alt{background:light-dark(#f7efe2,#211a17)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--red)}
+.explain{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.explain h3{margin:0 0 8px;font-size:20px}
+.explain p{margin:0 0 12px}
+.sum{font:700 18px Rubik,sans-serif;background:var(--yel);color:var(--yelink);padding:12px 14px;border-radius:10px;margin:0 0 12px}
+.cta{background:var(--yel);color:var(--yelink)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta h2{color:var(--yelink)}
+.cta p{margin:0}
+form{display:flex;flex-wrap:wrap;gap:10px}
+form input{flex:1 1 220px;border-color:#221a16;background:#fff;color:#221a16}
+form button{min-height:44px;padding:0 20px;border-radius:10px;border:0;background:#c4281c;color:#fff;font:700 16px Rubik,sans-serif;cursor:pointer}
+#msg{flex-basis:100%;font-size:14px;margin:0;min-height:1.4em}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.split,.cta .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-height:420px;order:-1}.hero .text{order:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}.fig{min-height:300px}.hide-s{display:none}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--yel);color:var(--yelink);font:700 16px Rubik,sans-serif;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--heroink);border:2px solid var(--heroink)}
+.btn:hover{filter:brightness(1.05)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:stretch}
+.sets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-content:start}
+fieldset{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:0;background:var(--card);display:grid;gap:10px}
+legend{font:700 16px Rubik,sans-serif;padding:0 6px}
+.sets label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.sets input{width:100%;font-variant-numeric:tabular-nums}
+.reset{grid-column:1/-1;justify-self:start;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.result{background:var(--yel);color:var(--yelink);border-radius:16px;padding:clamp(16px,2.5vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;align-content:center}
+.res{display:grid}
+.lbl{font-weight:600;font-size:14px}
+.big{font:800 clamp(34px,5vw,52px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.per{font-size:14px}
+.scale{grid-column:1/-1;position:relative;padding-top:26px}
+.zones{display:grid;grid-template-columns:35% 20% 45%;height:14px;border-radius:7px;overflow:hidden;font-size:13px}
+.zones span{display:block;position:relative;color:transparent}
+.zones span:nth-child(1){background:#2f8f46}
+.zones span:nth-child(2){background:#f08c00}
+.zones span:nth-child(3){background:#c4281c}
+.zones span::after{content:attr(data-t)}
+.scale::after{content:"0 kr · bra under 70 öre · normalt till 1,10 kr · 2 kr+";display:block;font-size:13px;margin-top:6px}
+.mk{position:absolute;top:0;transform:translateX(-50%);background:#221a16;color:#fff;font:700 13px Inter,sans-serif;width:24px;height:22px;border-radius:5px;display:grid;place-items:center}
+.mk::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#221a16}
+.verdict{grid-column:1/-1;margin:0;font:700 18px Rubik,sans-serif;min-height:1.4em}
+.tips{margin:0;padding-left:1.3em;display:grid;gap:10px;max-width:40em}
+.timeline{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.step::before{counter-increment:s;content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:8px;background:var(--sand);color:#221a16;display:grid;place-items:center;font:800 16px Rubik,sans-serif}
+.step b{font:700 17px Rubik,sans-serif}
+.step span{color:var(--soft);font-size:15px}
+.step.hot{border-color:var(--red)}
+.step.hot::before{background:var(--red);color:#fff}
+.soon{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.soon h3{margin:0 0 10px;font-size:20px}
+.soon ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+#om p,#utgar p{max-width:40em}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sets{grid-template-columns:minmax(0,1fr)}.result{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scale::after{content:"Bra under 70 öre · normalt till 1,10 kr"}}
+.phead{background:var(--hero);color:var(--heroink)}
+.phead .sub{color:var(--heroink);opacity:.92;max-width:46em}
+.phead .note{color:var(--heroink);opacity:.8}
+.chartbox{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(14px,2.5vw,26px);display:grid;gap:6px}
+.bar-row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{height:18px;background:var(--line);border-radius:4px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--sand2);border-radius:4px}
+.bar-row.top .bt i{background:var(--red)}
+.bar-row.top{font-weight:600}
+.bv{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tips{margin:0 0 14px;padding-left:1.2em;display:grid;gap:8px}
+h2.small{font-size:22px}
+@media(max-width:600px){.bar-row{grid-template-columns:minmax(0,1fr) 5em;gap:4px 10px}.bl{grid-column:1/-1;font-size:14px}.bt{grid-column:1}}
+</style>
+</head>
+<body>
+<nav aria-label="Huvudmeny">
+  <a class="logo" href="./"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="8" width="32" height="17" rx="3" fill="#ffcd1c"/><rect x="6" y="3" width="8" height="6" rx="2" fill="#ffcd1c"/><rect x="20" y="3" width="8" height="6" rx="2" fill="#ffcd1c"/><path d="M9 20a8 8 0 0 1 16 0" fill="none" stroke="#c4281c" stroke-width="2.2"/><circle cx="17" cy="20" r="2" fill="#c4281c"/></svg>Klossradar</a>
+  <div class="links"><a href="fynd.html">Dagens fynd</a><a href="julklappar.html">Julklappar</a><a href="pris-per-bit.html" aria-current="page">Pris per bit</a><a href="./#guide">Var köpa</a><a href="./#om">Om</a></div>
+</nav>
+
+<header class="band phead">
+  <div class="wrap">
+    <h1 id="title">Mest prisvärda LEGO-seten 2026, räknat per bit</h1>
+    <p class="sub" id="lead"></p>
+    <div class="chartbox" id="chart" role="img" aria-label="Pris per bit för årets set, billigast först"></div>
+    <p class="note">Ordinarie pris i euro omräknat till kronor med 11 kr per euro, ungefär kursen i november 2026. Svenska priser kan skilja sig något. Rabatter är inte medräknade.</p>
+  </div>
+</header>
+
+<main>
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <h2>Så ska du läsa listan</h2>
+      <p>Pris per bit är ordinarie pris delat med antalet bitar. Det säger hur mycket bygge du får för pengarna, men inte allt.</p>
+      <ul class="tips">
+        <li><strong>Stora set vinner ofta.</strong> Sagrada Família och Downton Abbey har tusentals bitar och hamnar långt upp, trots höga priser.</li>
+        <li><strong>Små bitar drar ner siffran.</strong> Konst- och mosaikset har många små plattor, så de ser billigare ut per bit än de känns.</li>
+        <li><strong>Licenser kostar.</strong> Set från filmer och serier ligger ofta högre per bit, eftersom en del av priset går till licensen.</li>
+        <li><strong>Specialdelar drar upp.</strong> Blomsterset och fordon har stora, formgjutna delar och blir dyrare per bit.</li>
+      </ul>
+      <p>Räkna på ett eget set med <a href="./#perbit">kalkylatorn</a>, eller se <a href="fynd.html">dagens fynd</a> där rabatten redan är inräknad.</p>
+    </div>
+    <div class="scroll"><table class="stack" id="tbl">
+      <thead><tr><th>Sats</th><th>Tema</th><th class="n">Bitar</th><th class="n">Ordinarie pris</th><th class="n">Per bit</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="small">Källor</h2>
+    <p class="meta">Ordinarie pris i euro och antal bitar enligt <a href="https://brickset.com/article/132254">Brickset (Sagrada Família)</a>, <a href="https://www.brickfanatics.com/lego-the-lord-of-the-rings-minas-tirith-set-revealed/">Brick Fanatics (Minas Tirith)</a>, <a href="https://www.brickfanatics.com/lego-october-2026-sets-out-now-starwars-ideas-more">Brick Fanatics (oktober 2026)</a>, <a href="https://www.brickfanatics.com/every-lego-set-launching-in-august-2026">Brick Fanatics (augusti 2026)</a>, <a href="https://www.brickfanatics.com/public/index.php/lego-icons-11380-road-bike-revealed">Brick Fanatics (Road Bike, Shopping Street)</a>, <a href="https://www.brickfanatics.com/public/index.php/lego-2026-sets-confirmed-and-rumoured">Brick Fanatics (2026 års set)</a>, <a href="https://www.brickfanatics.com/lego-botanicals-blooms-with-two-new-summer-sets">Brick Fanatics (Botanicals augusti)</a>, <a href="https://www.brickfanatics.com/lego-november-2026-sets-how-and-where-to-buy-them">Brick Fanatics (november 2026)</a> och <a href="https://www.brickfanatics.com/every-lego-2026-set-so-far-october-2025">Brick Fanatics (Batman)</a>. Växelkurs enligt Riksbankens referenskurs, ungefär 11 kr per euro i november 2026. Uppdaterad 30 november 2026.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Annonslänkar:</strong> Klossradar kan få provision när du köper via länkar på sajten. Det påverkar inte priset du betalar.</span>
+    <span>Klossradar är inte knutet till LEGO-gruppen. LEGO® är ett varumärke som tillhör LEGO-gruppen.</span>
+  </div>
+</footer>
+
+<script>
+{
+const RATE=11;
+const sets=[
+ ["40856","The Mandalorian and Grogu: Allies & Villains","Star Wars",661,39.99],
+ ["21065","Sagrada Família","Architecture",12060,749.99],
+ ["21373","Downton Abbey","Ideas",4711,299.99],
+ ["31218","Japanese Cherry Blossom Landscape","Art",1892,119.99],
+ ["11371","Shopping Street","Icons",3456,249.99],
+ ["31221","Gustav Klimt – The Kiss","Art",4000,299.99],
+ ["11377","Minas Tirith","Icons",8278,649.99],
+ ["76788","Nevermore Academy","Wednesday",890,69.99],
+ ["10371","Cosy Plants","Botanicals",248,19.99],
+ ["21064","Paris – City of Love","Architecture",958,79.99],
+ ["21371","Wallace & Gromit","Ideas",1038,99.99],
+ ["76787","Wednesday’s Bag","Wednesday",401,39.99],
+ ["11513","Dark Flower Arrangement","Botanicals",562,59.99],
+ ["77059","Timmy & Tommy's Fun Day Out","Animal Crossing",513,59.99],
+ ["11380","Road Bike","Icons",1015,119.99],
+ ["76330","Batman Logo","Batman",678,79.99],
+ ["11512","Hanging Golden Pothos","Botanicals",372,59.99]
+].map(([no,name,theme,pcs,eur])=>({no,name,theme,pcs,eur,kr:eur*RATE,ppb:eur*RATE/pcs})).sort((a,b)=>a.ppb-b.ppb);
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ore=v=>v>=1?v.toFixed(2).replace(".",",")+" kr":Math.round(v*100)+" öre";
+const kr=v=>(Math.round(v/10)*10).toLocaleString("sv-SE")+" kr";
+const max=Math.max(...sets.map(s=>s.ppb));
+const best=sets[0],big=sets.find(s=>s.pcs>5000);
+
+document.getElementById("lead").textContent=`Av ${sets.length} set från årets utgivning ger ${best.name} mest bitar för pengarna, ${ore(best.ppb)} per bit. Bland de riktigt stora seten ligger ${big.name} bäst till med ${ore(big.ppb)} per bit, medan ${sets[sets.length-1].name} kostar mest per bit.`;
+
+document.getElementById("chart").innerHTML=sets.map((s,i)=>`<div class="bar-row${i===0?" top":""}">
+  <span class="bl">${esc(s.no)} ${esc(s.name)}</span>
+  <span class="bt"><i style="width:${(s.ppb/max*100).toFixed(1)}%"></i></span>
+  <span class="bv">${ore(s.ppb)}</span>
+</div>`).join("");
+
+document.getElementById("rows").innerHTML=sets.map(s=>`<tr><td>${esc(s.no)} ${esc(s.name)}</td><td>${esc(s.theme)}</td><td class="n">${s.pcs.toLocaleString("sv-SE")}</td><td class="n">ca ${kr(s.kr)}</td><td class="n">${ore(s.ppb)}</td></tr>`).join("");
+}
+</script>
+
+</body>
+</html>
