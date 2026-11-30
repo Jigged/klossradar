@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEGO-julklappar för vuxna – Klossradar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby site for adult collectors, confident and playful but tidy
+   IDEA a sand-coloured baseplate used as a radar: bricks pop up as blips when a deal is found
+   PICTURE a round studded baseplate with a slow sweep in the hero; the live price-per-brick result drawn large in the calculator
+   COLOUR brick red band, sand baseplate, warm ink, bright yellow for discount tags, burnt orange for pris per bit
+   TYPE Rubik 800 display + Inter text
+   LAYOUT laptop: title and top deal left, baseplate right in the red band; phone: title, plate, top deal, list */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#1a1513);--ink:light-dark(#221a16,#f5efe8);--soft:light-dark(#6b5f57,#b5a89e);--line:light-dark(#ece3d6,#3a302b);--card:light-dark(#ffffff,#241d1a);--hero:light-dark(#c4281c,#6e1711);--heroink:#fff8ef;--yel:#ffcd1c;--yelink:#221a16;--red:light-dark(#c4281c,#ff6b5c);--blue:light-dark(#b4500f,#ffa461);--sand:light-dark(#e6cf9f,#c9b07c);--sand2:light-dark(#cdb27b,#a98f5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.price{font-family:Rubik,Inter,sans-serif;letter-spacing:-.02em}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px max(5vw,16px);background:var(--hero);color:var(--heroink)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:inherit;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{color:inherit;text-decoration:none;font-weight:600;padding:8px 0}
+nav .links a:hover{text-decoration:underline}
+.hero{background:var(--hero);color:var(--heroink);padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:17px;max-width:34em;margin:0 0 22px}
+.top{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.top .tag{grid-row:span 3;align-self:center;background:var(--yel);color:var(--yelink);font:800 24px/1 Rubik,sans-serif;padding:16px 12px;border-radius:10px;white-space:nowrap}
+.top h3{margin:0;font-size:19px}
+.top p{margin:0;color:var(--soft);font-size:14px}
+.top .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.price{font-weight:700;font-size:20px;white-space:nowrap}
+.was{color:var(--soft);text-decoration:line-through;font-size:14px;white-space:nowrap}
+.fig{position:relative;min-height:380px;aspect-ratio:1/1;max-height:520px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Inter,sans-serif}
+.sweep{transform-origin:center;transform-box:view-box;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.hero .note{color:inherit;opacity:.8}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px;max-width:46em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select,input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tools label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.deal{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.deal .brick{height:74px;border-radius:10px;display:grid;place-items:center;position:relative}
+.deal .off{position:absolute;top:8px;right:8px;background:var(--yel);color:var(--yelink);font:800 15px Rubik,sans-serif;padding:4px 8px;border-radius:6px}
+.deal h3{margin:0;font-size:18px;line-height:1.2}
+.meta{font-size:14px;color:var(--soft);margin:0}
+.ppb{font-size:14px;color:var(--blue);font-weight:600;white-space:nowrap}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.go:hover{opacity:.88}
+.empty{padding:28px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:14px}
+.alt{background:light-dark(#f7efe2,#211a17)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--red)}
+.explain{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.explain h3{margin:0 0 8px;font-size:20px}
+.explain p{margin:0 0 12px}
+.sum{font:700 18px Rubik,sans-serif;background:var(--yel);color:var(--yelink);padding:12px 14px;border-radius:10px;margin:0 0 12px}
+.cta{background:var(--yel);color:var(--yelink)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta h2{color:var(--yelink)}
+.cta p{margin:0}
+form{display:flex;flex-wrap:wrap;gap:10px}
+form input{flex:1 1 220px;border-color:#221a16;background:#fff;color:#221a16}
+form button{min-height:44px;padding:0 20px;border-radius:10px;border:0;background:#c4281c;color:#fff;font:700 16px Rubik,sans-serif;cursor:pointer}
+#msg{flex-basis:100%;font-size:14px;margin:0;min-height:1.4em}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.split,.cta .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-height:420px;order:-1}.hero .text{order:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}.fig{min-height:300px}.hide-s{display:none}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--yel);color:var(--yelink);font:700 16px Rubik,sans-serif;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--heroink);border:2px solid var(--heroink)}
+.btn:hover{filter:brightness(1.05)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:stretch}
+.sets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-content:start}
+fieldset{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:0;background:var(--card);display:grid;gap:10px}
+legend{font:700 16px Rubik,sans-serif;padding:0 6px}
+.sets label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.sets input{width:100%;font-variant-numeric:tabular-nums}
+.reset{grid-column:1/-1;justify-self:start;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.result{background:var(--yel);color:var(--yelink);border-radius:16px;padding:clamp(16px,2.5vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;align-content:center}
+.res{display:grid}
+.lbl{font-weight:600;font-size:14px}
+.big{font:800 clamp(34px,5vw,52px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.per{font-size:14px}
+.scale{grid-column:1/-1;position:relative;padding-top:26px}
+.zones{display:grid;grid-template-columns:35% 20% 45%;height:14px;border-radius:7px;overflow:hidden;font-size:13px}
+.zones span{display:block;position:relative;color:transparent}
+.zones span:nth-child(1){background:#2f8f46}
+.zones span:nth-child(2){background:#f08c00}
+.zones span:nth-child(3){background:#c4281c}
+.zones span::after{content:attr(data-t)}
+.scale::after{content:"0 kr · bra under 70 öre · normalt till 1,10 kr · 2 kr+";display:block;font-size:13px;margin-top:6px}
+.mk{position:absolute;top:0;transform:translateX(-50%);background:#221a16;color:#fff;font:700 13px Inter,sans-serif;width:24px;height:22px;border-radius:5px;display:grid;place-items:center}
+.mk::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#221a16}
+.verdict{grid-column:1/-1;margin:0;font:700 18px Rubik,sans-serif;min-height:1.4em}
+.tips{margin:0;padding-left:1.3em;display:grid;gap:10px;max-width:40em}
+.timeline{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.step::before{counter-increment:s;content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:8px;background:var(--sand);color:#221a16;display:grid;place-items:center;font:800 16px Rubik,sans-serif}
+.step b{font:700 17px Rubik,sans-serif}
+.step span{color:var(--soft);font-size:15px}
+.step.hot{border-color:var(--red)}
+.step.hot::before{background:var(--red);color:#fff}
+.soon{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.soon h3{margin:0 0 10px;font-size:20px}
+.soon ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+#om p,#utgar p{max-width:40em}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sets{grid-template-columns:minmax(0,1fr)}.result{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scale::after{content:"Bra under 70 öre · normalt till 1,10 kr"}}
+.jhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.gift{width:100%;max-width:360px;justify-self:center;height:auto}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.pick{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pick h3{margin:0;font-size:19px;line-height:1.2}
+.pick p{margin:0}
+.pick a{margin-top:auto;font-weight:600}
+.tag{align-self:flex-start;background:var(--sand);color:#221a16;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:20px}
+h2.small{font-size:22px}
+.soon .btn{margin-top:4px}
+@media(max-width:860px){.jhead{grid-template-columns:minmax(0,1fr)}.gift{max-width:240px}}
+</style>
+</head>
+<body>
+<nav aria-label="Huvudmeny">
+  <a class="logo" href="./"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="8" width="32" height="17" rx="3" fill="#ffcd1c"/><rect x="6" y="3" width="8" height="6" rx="2" fill="#ffcd1c"/><rect x="20" y="3" width="8" height="6" rx="2" fill="#ffcd1c"/><path d="M9 20a8 8 0 0 1 16 0" fill="none" stroke="#c4281c" stroke-width="2.2"/><circle cx="17" cy="20" r="2" fill="#c4281c"/></svg>Klossradar</a>
+  <div class="links"><a href="fynd.html">Dagens fynd</a><a href="julklappar.html" aria-current="page">Julklappar</a><a href="./#perbit">Pris per bit</a><a href="./#guide">Var köpa</a><a href="./#om">Om</a></div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap jhead">
+    <div>
+      <h1>LEGO-julklappar för vuxna samlare 2026</h1>
+      <p class="lead">Tolv satser från årets utgivning, sorterade efter budget. Från små blomsterbyggen till årets största set. Kolla dagens pris på fyndsidan innan du köper, rabatterna skiftar från vecka till vecka.</p>
+      <div class="btns"><a class="btn" href="#mindre">Under 700 kr</a><a class="btn ghost" href="#mellan">700–1 700 kr</a><a class="btn ghost" href="#stora">Den stora klappen</a></div>
+    </div>
+    <svg class="gift" viewBox="0 0 320 300" role="img" aria-label="Ett julpaket byggt av klossar">
+      <ellipse cx="160" cy="286" rx="130" ry="10" fill="#000" opacity=".18"/>
+      <g stroke="#221a16" stroke-width="4" stroke-linejoin="round">
+        <rect x="40" y="130" width="240" height="150" rx="10" fill="#ffcd1c"/>
+        <rect x="140" y="130" width="40" height="150" fill="#fff8ef"/>
+        <rect x="28" y="96" width="264" height="44" rx="10" fill="#ffcd1c"/>
+        <rect x="140" y="96" width="40" height="44" fill="#fff8ef"/>
+        <rect x="56" y="80" width="40" height="18" rx="5" fill="#ffcd1c"/>
+        <rect x="224" y="80" width="40" height="18" rx="5" fill="#ffcd1c"/>
+        <path d="M160 96 C120 40 70 52 92 82 C104 98 140 98 160 96Z" fill="#fff8ef"/>
+        <path d="M160 96 C200 40 250 52 228 82 C216 98 180 98 160 96Z" fill="#fff8ef"/>
+        <rect x="146" y="80" width="28" height="20" rx="6" fill="#fff8ef"/>
+      </g>
+      <g fill="#c4281c" opacity=".9"><circle cx="80" cy="200" r="7"/><circle cx="240" cy="200" r="7"/><circle cx="80" cy="240" r="7"/><circle cx="240" cy="240" r="7"/><circle cx="110" cy="170" r="7"/><circle cx="210" cy="170" r="7"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band" id="mindre">
+  <div class="wrap">
+    <h2>Under 700 kr: blommor och mindre byggen</h2>
+    <p class="sub">Bra som klapp till någon som inte samlar själv. Byggs på en kväll och blir dekoration efteråt.</p>
+    <div class="picks">
+      <article class="pick"><span class="tag">Botanicals</span><h3>11512 Hanging Golden Pothos</h3><p class="meta">372 bitar · släppt augusti 2026</p><p>En hängväxt som kan byggas på två sätt beroende på var den ska hänga. Blad och stjälkar går att vinkla.</p><a href="fynd.html">Se dagens pris</a></article>
+      <article class="pick"><span class="tag">Botanicals</span><h3>11513 Dark Flower Arrangement</h3><p class="meta">562 bitar · släppt augusti 2026</p><p>Mörk bukett med tulpaner, rosor, dahlia och anemon. Ett annorlunda alternativ till de vanliga pastellbuketterna.</p><a href="fynd.html">Se dagens pris</a></article>
+      <article class="pick"><span class="tag">Wednesday</span><h3>76787 Wednesday’s Bag</h3><p class="meta">401 bitar · släppt oktober 2026</p><p>För den som följer serien. Litet nog att stå på ett skrivbord.</p><a href="fynd.html">Se dagens pris</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="mellan">
+  <div class="wrap">
+    <h2>700–1 700 kr: mellanklassen</h2>
+    <p class="sub">Här finns årets bästa balans mellan pris och byggtid. Räkna med en helg per sats.</p>
+    <div class="picks">
+      <article class="pick"><span class="tag">Botanicals</span><h3>11503 Flower Wall</h3><p class="meta">879 bitar · årets största Botanicals-set</p><p>En blomstervägg att hänga upp. Det mest ambitiösa blomsterbygget i år.</p><a href="fynd.html">Se dagens pris</a></article>
+      <article class="pick"><span class="tag">Ideas</span><h3>21371 Wallace &amp; Gromit</h3><p class="meta">1 038 bitar · släppt oktober 2026</p><p>Nostalgi för alla som vuxit upp med filmerna. Ett säkert kort till den som har humor.</p><a href="fynd.html">Se dagens pris</a></article>
+      <article class="pick"><span class="tag">Icons</span><h3>11380 Road Bike</h3><p class="meta">1 015 bitar · släppt juni 2026</p><p>En detaljerad racercykel, något helt nytt för LEGO. Perfekt till cyklisten i familjen.</p><a href="fynd.html">Se dagens pris</a></article>
+      <article class="pick"><span class="tag">Icons</span><h3>11381 Jaguar E-Type</h3><p class="meta">Släppt augusti 2026</p><p>En klassisk brittisk sportbil i samma serie som LEGO:s andra veteranbilar.</p><a href="fynd.html">Se dagens pris</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stora">
+  <div class="wrap">
+    <h2>Den stora klappen: över 2 500 kr</h2>
+    <p class="sub">Byggen som tar veckor och blir mittpunkten i rummet. Här lönar det sig mest att jämföra priser, eftersom några procents rabatt blir flera hundralappar.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sats</th><th>Tema</th><th class="n">Bitar</th><th>Passar</th></tr></thead>
+      <tbody>
+        <tr><td>21065 Sagrada Família</td><td>Architecture</td><td class="n">12 060</td><td>Den som vill ha det största LEGO-setet som någonsin gjorts</td></tr>
+        <tr><td>11377 Minas Tirith</td><td>Icons</td><td class="n">8 278</td><td>Sagan om ringen-fansen som redan har Rivendell</td></tr>
+        <tr><td>21373 Downton Abbey</td><td>Ideas</td><td class="n">4 711</td><td>Seriens fans och den som gillar arkitektur</td></tr>
+        <tr><td>31221 Gustav Klimt – The Kiss</td><td>Art</td><td class="n">4 000</td><td>Konstintresserade, blir en tavla på väggen</td></tr>
+        <tr><td>11371 Shopping Street</td><td>Icons</td><td class="n">3 456</td><td>Den som bygger en egen LEGO-stad</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <h2>Fem tips innan du köper</h2>
+      <ol class="tips">
+        <li><strong>Jämför mot ordinarie pris.</strong> En "−30 %" i butiken kan vara räknat från ett uppblåst förpris. Fyndsidan räknar alltid mot LEGO:s eget pris.</li>
+        <li><strong>Beställ i tid.</strong> Kolla butikens sista beställningsdag för leverans före jul, den ligger ofta runt mitten av december.</li>
+        <li><strong>Kolla öppet köp.</strong> Många butiker har förlängt öppet köp på julklappar. Bra om mottagaren redan har satsen.</li>
+        <li><strong>Räkna pris per bit.</strong> Stora set är ofta billigare per bit, licensierade teman dyrare. Använd <a href="./#perbit">kalkylatorn</a>.</li>
+        <li><strong>Tänk på displayen.</strong> Vuxna samlare har ofta ont om hyllplats. Botanicals och Art-tavlor tar lite plats.</li>
+      </ol>
+    </div>
+    <div class="soon">
+      <h3>Få fynden i Discord</h3>
+      <p>Vi postar dagens största rabatter i vår Discord-kanal varje morgon fram till jul. Perfekt om du väntar på att en viss sats ska gå ner i pris.</p>
+      <p><a class="btn" href="fynd.html">Se alla fynd</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="small">Källor</h2>
+    <p class="meta">Antal bitar och släppdatum enligt <a href="https://www.brickfanatics.com/lego-botanicals-blooms-with-two-new-summer-sets">Brick Fanatics (Botanicals augusti)</a>, <a href="https://gameofbricks.eu/blogs/news/new-lego-botanicals-sets-2026">Game of Bricks (Flower Wall)</a>, <a href="https://www.brickfanatics.com/lego-october-2026-sets-out-now-starwars-ideas-more">Brick Fanatics (oktober 2026)</a>, <a href="https://www.brickfanatics.com/public/index.php/lego-icons-11380-road-bike-revealed">Brick Fanatics (Road Bike, Shopping Street)</a>, <a href="https://www.brickfanatics.com/british-icon-arrives-with-LEGO-Icons-Jaguar-E-Type">Brick Fanatics (Jaguar E-Type)</a>, <a href="https://www.brickfanatics.com/every-lego-set-launching-in-august-2026">Brick Fanatics (augusti 2026)</a> och <a href="https://brickfact.com/new-sets/14">Brickfact (största seten 2026)</a>. Prisnivåerna är ungefärliga och bygger på LEGO:s europeiska ordinarie priser. Uppdaterad 30 november 2026.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Annonslänkar:</strong> Klossradar kan få provision när du köper via länkar på sajten. Det påverkar inte priset du betalar.</span>
+    <span>Klossradar är inte knutet till LEGO-gruppen. LEGO® är ett varumärke som tillhör LEGO-gruppen.</span>
+  </div>
+</footer>
+
+</body>
+</html>
