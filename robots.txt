@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /sample/
+Disallow: /data/
+
+Sitemap: https://klossradar.se/sitemap.xml
