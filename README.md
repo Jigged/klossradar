@@ -7,7 +7,11 @@ Svensk LEGO-dealsajt. Skriptet hämtar produktflöden från affiliatenätverken 
 | Sökväg | Vad det är |
 | --- | --- |
 | `index.html` | Startsidan med kalkylator och guider |
-| `fynd.html` | Dagens fynd, läser `site/data/deals.json` |
+| `sok.html` | Sök bland alla set, med temafilter. `#star-wars` förväljer ett tema och `#fynd` visar bara rabatter |
+| `fynd.html` | Gammal adress, skickar vidare till `sok.html#fynd` |
+| `set/` | En sida per set med alla priser och prishistorik. Skapas av `build.py` varje natt |
+| `templates/set.html` | Mallen för setsidorna |
+| `klossradar/pages.py` | Skapar setsidorna och `sitemap.xml` |
 | `post_discord.py` | Postar nya fynd till Discord via webhook |
 | `build.py` | Huvudskriptet som körs varje natt |
 | `klossradar/feeds.py` | Läser CSV- och XML-flöden |

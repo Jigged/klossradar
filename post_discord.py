@@ -10,7 +10,7 @@ import json
 import os
 import urllib.request
 
-SITE = "https://klossradar.se/fynd.html"
+SITE = "https://klossradar.se/sok.html#fynd"
 COLOR = 0xC4281C  # Tegelrött, samma som sajten
 
 
@@ -40,6 +40,7 @@ def embed(d):
     if d.get("price_per_piece"):
         ppb = d["price_per_piece"]
         lines.append(f"{d['pieces']:,} bitar · {ppb * 100:.0f} öre/bit".replace(",", " ") if ppb < 1 else f"{d['pieces']:,} bitar · {ppb:.2f} kr/bit".replace(",", " ").replace(".", ","))
+    lines.append(f"[Alla priser och prishistorik](https://klossradar.se/set/{d['set_no']}.html)")
     e = {"title": f"{d['set_no']} {d['name']}"[:256], "description": "\n".join(lines), "color": COLOR}
     if str(d.get("best_url", "")).startswith("https://"):
         e["url"] = d["best_url"]
