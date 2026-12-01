@@ -1,27 +1,40 @@
 """Läser produktflöden (CSV eller XML) från affiliatenätverken och plockar ut LEGO-satser."""
 import csv
+import gzip
 import io
 import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 
 # Setnummer är oftast 4–6 siffror. Vi hoppar över tal som följs av "bitar", "delar" eller "pcs".
 SET_NO = re.compile(r"(?<![\d.,])(\d{4,6})(?![\d.,]|\s*(?:bitar|delar|pcs|pieces|st\b))", re.I)
+
+
+def unpack(raw):
+    """Packar upp gzip- eller zip-komprimerade flöden, vilket Awin och andra nätverk ofta skickar."""
+    if raw[:2] == b"\x1f\x8b":
+        return gzip.decompress(raw)
+    if raw[:2] == b"PK":
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            name = next(n for n in z.namelist() if not n.endswith("/"))
+            return z.read(name)
+    return raw
 
 
 def read_source(feed):
     """Hämtar flödet från en lokal fil eller från en URL i en miljövariabel."""
     if feed.get("file"):
         with open(feed["file"], "rb") as f:
-            return f.read()
+            return unpack(f.read())
     url = os.environ.get(feed.get("url_env", ""), "")
     if not url:
         print(f"  Hoppar över {feed['shop']}: miljövariabeln {feed.get('url_env')} saknas")
         return None
     req = urllib.request.Request(url, headers={"User-Agent": "Klossradar/1.0"})
     with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+        return unpack(r.read())
 
 
 def parse_price(value):
