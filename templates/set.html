@@ -169,6 +169,25 @@ legend{font:700 16px Rubik,sans-serif;padding:0 6px}
 .hist .area{fill:var(--red);opacity:.08}
 .hist .rrp{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
 @media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}.spic{max-height:240px}}
+
+/* Finish: mjuk scroll, klistrig meny, hover och markering av mål-sektion */
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+nav{position:sticky;top:0;z-index:20;transition:box-shadow .2s}
+nav.stuck{box-shadow:0 2px 14px rgba(0,0,0,.22)}
+nav .links a{position:relative;text-decoration:none}
+nav .links a:hover{text-decoration:none}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+nav .links a:hover::after,nav .links a[aria-current=page]::after{transform:scaleX(1)}
+nav .links a[aria-current=page]{text-decoration:none}
+.btn,.go,.buy,.chip{transition:transform .15s ease,filter .15s ease,background-color .15s ease}
+.btn:hover,.go:hover,.buy:hover{transform:translateY(-1px)}
+.btn:active,.go:active,.buy:active{transform:translateY(0)}
+.deal,.pick,.step{transition:transform .2s ease,box-shadow .2s ease}
+.deal:hover,.pick:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+@keyframes klossflash{0%{text-decoration-color:var(--yel)}100%{text-decoration-color:transparent}}
+:target h2:first-of-type{text-decoration:underline;text-decoration-thickness:.32em;text-underline-offset:-.12em;text-decoration-skip-ink:none;text-decoration-color:transparent;animation:klossflash 1.8s ease-out .35s both}
+@media(max-width:600px){nav{flex-wrap:nowrap;gap:14px}.logo{flex:none;margin-right:0}nav .links{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}nav .links::-webkit-scrollbar{display:none}nav .links a{white-space:nowrap;flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -183,5 +202,6 @@ legend{font:700 16px Rubik,sans-serif;padding:0 6px}
     <span>Klossradar är inte knutet till LEGO-gruppen. LEGO® är ett varumärke som tillhör LEGO-gruppen. Setdata och vissa bilder från <a href="https://rebrickable.com">Rebrickable</a>.</span>
   </div>
 </footer>
+<script>{const n=document.querySelector("nav");if(n){const f=()=>n.classList.toggle("stuck",scrollY>4);addEventListener("scroll",f,{passive:true});f();const l=n.querySelector(".links"),c=n.querySelector("[aria-current]");if(l&&c&&l.scrollWidth>l.clientWidth)l.scrollLeft=c.offsetLeft-l.offsetLeft-40}}</script>
 </body>
 </html>

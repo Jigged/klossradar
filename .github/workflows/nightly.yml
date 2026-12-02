@@ -2,7 +2,9 @@ name: Uppdatera fynd varje natt
 
 on:
   schedule:
-    - cron: "17 2 * * *"   # 02:17 UTC, alltså 03:17 svensk vintertid
+    - cron: "17 2 * * *"   # 03:17 svensk vintertid, huvudkörningen
+    - cron: "43 9 * * *"   # Reserv om GitHub hoppar över nattkörningen
+    - cron: "13 17 * * *"  # Andra reserven. Priser sparas bara en gång per dag
   workflow_dispatch:       # Gör att du kan köra den manuellt under fliken Actions
 
 permissions:
