@@ -11,7 +11,7 @@ import os
 
 from klossradar.feeds import load_feed
 from klossradar.rebrickable import load_cache, lookup, save_cache
-from klossradar.pages import write_set_pages, write_sitemap
+from klossradar.pages import write_set_pages, write_sitemap, write_theme_pages
 
 
 def build(config_path):
@@ -96,8 +96,10 @@ def build(config_path):
     site_url = cfg.get("site_url", "https://klossradar.se")
     with open(cfg.get("set_template", "templates/set.html"), encoding="utf-8") as f:
         template = f.read()
+    theme_files = write_theme_pages(deals, template, cfg.get("theme_dir", "tema"), site_url)  # Först, så setsidorna kan länka hit
     set_files = write_set_pages(pages, by_set, history, template, cfg.get("set_dir", "set"), site_url, today)
-    write_sitemap(cfg.get("sitemap_file", "sitemap.xml"), site_url, set_files, today)
+    write_sitemap(cfg.get("sitemap_file", "sitemap.xml"), site_url, set_files, today, theme_files)
+    print(f"Skrev {len(theme_files)} temasidor.")
     print(f"Skrev {len(set_files)} setsidor och sitemap.")
 
     print(f"\nKlart: {len(deals)} satser, {sum(1 for d in deals if d['discount_pct'] >= 20)} med minst 20 % rabatt.")

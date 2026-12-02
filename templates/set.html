@@ -188,12 +188,20 @@ nav .links a[aria-current=page]{text-decoration:none}
 :target h2:first-of-type{text-decoration:underline;text-decoration-thickness:.32em;text-underline-offset:-.12em;text-decoration-skip-ink:none;text-decoration-color:transparent;animation:klossflash 1.8s ease-out .35s both}
 @media(max-width:600px){nav{flex-wrap:nowrap;gap:14px}.logo{flex:none;margin-right:0}nav .links{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}nav .links::-webkit-scrollbar{display:none}nav .links a{white-space:nowrap;flex:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:2px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.tcard b{font:700 18px Rubik,sans-serif}
+.tcard span{font-size:14px;color:var(--soft)}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.shead .crumb a,.shead .status a{color:inherit}
+main h2{margin-top:28px}
 </style>
 </head>
 <body>
 <nav aria-label="Huvudmeny">
   <a class="logo" href="/"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="8" width="32" height="17" rx="3" fill="#ffcd1c"/><rect x="6" y="3" width="8" height="6" rx="2" fill="#ffcd1c"/><rect x="20" y="3" width="8" height="6" rx="2" fill="#ffcd1c"/><path d="M9 20a8 8 0 0 1 16 0" fill="none" stroke="#c4281c" stroke-width="2.2"/><circle cx="17" cy="20" r="2" fill="#c4281c"/></svg>Klossradar</a>
-  <div class="links"><a href="/sok.html">Sök set</a><a href="/julklappar.html">Julklappar</a><a href="/pris-per-bit.html">Pris per bit</a><a href="/#guide">Var köpa</a><a href="/#om">Om</a></div>
+  <div class="links"><a href="/sok.html">Sök set</a><a href="/tema/">Teman</a><a href="/julklappar.html">Julklappar</a><a href="/pris-per-bit.html">Pris per bit</a><a href="/#guide">Var köpa</a><a href="/#om">Om</a></div>
 </nav>
 {{BODY}}
 <footer>

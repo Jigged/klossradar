@@ -45,5 +45,6 @@
   }
  ],
  "set_dir": "sample/out/set",
- "sitemap_file": "sample/out/sitemap.xml"
+ "sitemap_file": "sample/out/sitemap.xml",
+ "theme_dir": "sample/out/tema"
 }
