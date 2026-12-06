@@ -96,6 +96,12 @@ def load_feed(feed):
     fmt = feed.get("format", "csv")
     rows = rows_from_xml(raw, feed.get("item_tag", "product")) if fmt == "xml" else rows_from_csv(raw)
     f = feed["fields"]
+    if rows:
+        # Kolumnnamn är inte hemliga; de behövs för att mappa nya flöden rätt.
+        print(f"  {feed['shop']}: kolumner = {sorted(rows[0].keys())}")
+        missing = [v for k, v in f.items() if v and v not in rows[0]]
+        if missing:
+            print(f"  {feed['shop']}: VARNING, saknade kolumner i config: {missing}")
     offers = []
     for r in rows:
         title = r.get(f["title"], "")

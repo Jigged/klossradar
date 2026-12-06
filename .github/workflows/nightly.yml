@@ -24,6 +24,8 @@ jobs:
           FEED_LEGO: ${{ secrets.FEED_LEGO }}
           FEED_NETONNET: ${{ secrets.FEED_NETONNET }}
           FEED_PROSHOP: ${{ secrets.FEED_PROSHOP }}
+          FEED_BILLIGLEK: ${{ secrets.FEED_BILLIGLEK }}
+          FEED_COOLSHOP: ${{ secrets.FEED_COOLSHOP }}
         run: python build.py
       - name: Posta nya fynd i Discord
         env:
