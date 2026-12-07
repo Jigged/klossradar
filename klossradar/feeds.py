@@ -124,4 +124,9 @@ def load_feed(feed):
             "is_rrp_source": bool(feed.get("is_rrp_source")),
         })
     print(f"  {feed['shop']}: {len(rows)} produkter, {len(offers)} LEGO-satser")
+    if rows and not offers:
+        lego = [r for r in rows if "lego" in " ".join(str(v) for v in r.values()).lower()]
+        print(f"  {feed['shop']}: {len(lego)} rader nämner LEGO någonstans. Exempel:")
+        for r in lego[:8]:
+            print("    ", {k: str(r.get(k, ""))[:80] for k in ("title", "brand", "model", "sku", "price", "currency", "category")})
     return offers

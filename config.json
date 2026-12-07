@@ -56,7 +56,9 @@
     "url": "link",
     "image": "image_default",
     "brand": "brand",
-    "in_stock": "in_stock"
+    "in_stock": "in_stock",
+    "regular_price": "price_old",
+    "set_no": "model"
    }
   },
   {
